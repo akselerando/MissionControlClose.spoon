@@ -1,0 +1,7 @@
+{
+    "name": "MissionControlClose",
+    "author": "akselerando",
+    "version": "1.1.0",
+    "description": "Close the window under the pointer in Mission Control by pressing W.",
+    "minimumHSVersion": "2.0.0"
+}
