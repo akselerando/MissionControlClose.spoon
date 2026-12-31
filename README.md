@@ -111,8 +111,6 @@ macOS update may break it.
 
 ## Limitations
 
-- The Hammerspoon 2 version's handling of a held key has not been tested with a real
-  key repeat.
 - Tested on a single display only. Multiple displays, full-screen apps and Split
   View are handled in the code but have not been tried.
 - Only windows that Mission Control shows on the desktop in view can be closed.

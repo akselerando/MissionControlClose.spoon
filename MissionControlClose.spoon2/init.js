@@ -119,10 +119,23 @@ function _thumbnails(group, spaceID, point) {
 }
 
 // Pick the thumbnail the pointer is on. Thumbnails can overlap when Mission Control piles
-// an app's windows together, so take the smallest one that contains the pointer.
+// an app's windows together, so prefer the one the system itself reports at that point;
+// otherwise take the smallest.
 function thumbnailAt(group, spaceID, point) {
+    const candidates = _thumbnails(group, spaceID, point)
+    if (candidates.length <= 1) return candidates[0] || null
+    let hitID = null
+    try {
+        // Mission Control covers the screen here, so this only reaches WindowManager.
+        const hit = hs.ax.elementAtPoint(point)
+        const wid = hit ? Number(attr(hit, "wid")) : NaN
+        if (Number.isFinite(wid) && wid > 0) hitID = wid
+    } catch (e) {
+        hitID = null
+    }
     let smallest = null
-    for (const thumbnail of _thumbnails(group, spaceID, point)) {
+    for (const thumbnail of candidates) {
+        if (hitID !== null && thumbnail.windowID === hitID) return thumbnail
         const area = thumbnail.frame.w * thumbnail.frame.h
         if (!smallest || area < smallest.frame.w * smallest.frame.h) smallest = thumbnail
     }
